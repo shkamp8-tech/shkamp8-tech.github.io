@@ -1,13 +1,16 @@
 /* Sarrón Harfsterkamp, portfolio */
 (() => {
+  // the studio (editor) loads the pages with this flag: no intro, no custom cursor, no lightbox
+  const EDIT = !!window.__STUDIO__;
   // clean address bar: no .html in the URL
-  if (location.protocol.startsWith("http")) {
+  if (!EDIT && location.protocol.startsWith("http")) {
     const clean = location.pathname.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, "") || "/";
     if (clean !== location.pathname) history.replaceState(null, "", clean + location.search + location.hash);
   }
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const root = document.documentElement;
+  if (EDIT) root.classList.remove("is-intro", "intro-hold");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const touch = !fine && (matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
@@ -22,7 +25,7 @@
 
   /* ---------- one cursor everywhere ---------- */
   const cur = $(".cursor"), curT = $(".cursor__t");
-  if (fine && cur) {
+  if (fine && cur && !EDIT) {
     root.classList.add("has-cursor");
     const HOT = "a, button, .frame, .lens__stack, [role=tab], .seq__track, .ctrl-cell, .show__p";
     addEventListener("mousemove", (e) => {
@@ -38,7 +41,7 @@
 
   /* ---------- keys: grid overlay (G), console (1–6), close lightbox ---------- */
   addEventListener("keydown", (e) => {
-    if (root.classList.contains("is-intro")) return;
+    if (EDIT || root.classList.contains("is-intro")) return;
     if (e.key === "g" || e.key === "G") document.body.classList.toggle("show-grid");
     if (e.key === "Escape") closeLb();
   });
@@ -85,7 +88,7 @@
   });
 
   /* ---------- captions: number always, description on hover ---------- */
-  $$(".fig figcaption").forEach((fc) => {
+  if (!EDIT) $$(".fig figcaption").forEach((fc) => {
     const b = $("b", fc);
     if (!b || b !== fc.firstElementChild) return;
     const span = document.createElement("span");
@@ -98,12 +101,12 @@
   const revObs = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); } });
   }, { rootMargin: "0px 0px -12% 0px" });
-  $$(".fig").forEach((f) => revObs.observe(f));
+  $$(".fig").forEach((f) => (EDIT ? f.classList.add("in") : revObs.observe(f)));
 
   const lb = $("#lb"), lbImg = lb && $("img", lb), lbCap = $("#lbCap");
   function openLb(img, cap) { lbImg.src = img.currentSrc || img.src; lbCap.textContent = cap || ""; lb.classList.add("on"); }
   function closeLb() { if (lb) lb.classList.remove("on"); }
-  if (lb) {
+  if (lb && !EDIT) {
     lb.addEventListener("click", closeLb);
     $$(".fig .frame").forEach((fr) => fr.addEventListener("click", () => {
       const fc = $("figcaption", fr.closest(".fig"));
@@ -145,32 +148,42 @@
     }
   }
 
-  /* ---------- contents showcase: two photos per project, slow diffuse swap ---------- */
+  /* ---------- work showcase: one panel in focus, two photos per project, slow diffuse swap ---------- */
   const shows = $$(".show__p");
   if (shows.length) {
-    const showEl = $(".show");
+    const showEl = $(".show"), foot = $(".show__foot"), idxEl = $("#showIdx");
+    const focus = (p) => {
+      const i = shows.indexOf(p);
+      shows.forEach((q) => q.classList.toggle("active", q === p));
+      if (foot) { foot.style.setProperty("--i", i); foot.style.setProperty("--n", shows.length); }
+      if (idxEl) idxEl.textContent = `${pad2(i + 1)} / ${pad2(shows.length)}`;
+    };
+    focus(shows.find((p) => p.classList.contains("active")) || shows[0]);
     shows.forEach((p) => {
-      p.addEventListener("mouseenter", () => { if (touch) return; p.dataset.hold = "1"; p.classList.add("alt"); });
+      p.addEventListener("mouseenter", () => { if (touch) return; focus(p); p.dataset.hold = "1"; p.classList.add("alt"); });
       p.addEventListener("mouseleave", () => { delete p.dataset.hold; });
-      // touch on a wide screen: first tap opens the panel, second tap opens the project
+      p.addEventListener("focus", () => focus(p));
+      // touch on a wide screen: first tap brings the panel in focus, second tap opens the project
       p.addEventListener("click", (e) => {
         if (!touch || innerWidth <= 900 || p.classList.contains("active")) return;
         e.preventDefault();
-        shows.forEach((q) => { q.classList.toggle("active", q === p); delete q.dataset.hold; });
-        showEl.classList.add("has-active");
+        shows.forEach((q) => { delete q.dataset.hold; });
+        focus(p);
         p.dataset.hold = "1"; p.classList.add("alt");
       });
       const tap = document.createElement("span");
-      tap.className = "show__tap mono"; tap.textContent = "Tap again to open";
+      tap.className = "show__tap mono"; tap.textContent = "Tap to open";
       p.appendChild(tap);
     });
-    // touch on a phone: the panel in the middle of the carousel shows its second photo
-    if (touch && "IntersectionObserver" in window) {
+    // phone: the panel in the middle of the carousel is the one in focus and shows its second photo
+    if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((ents) => ents.forEach((en) => {
         if (innerWidth > 900) return;
-        en.target.classList.toggle("alt", en.intersectionRatio > 0.75);
-        en.target.dataset.hold = en.intersectionRatio > 0.75 ? "1" : "";
-        if (!en.target.dataset.hold) delete en.target.dataset.hold;
+        const on = en.intersectionRatio > 0.75;
+        if (on) focus(en.target);
+        if (!touch) return;
+        en.target.classList.toggle("alt", on);
+        if (on) en.target.dataset.hold = "1"; else delete en.target.dataset.hold;
       }), { root: showEl, threshold: [0, 0.75, 1] });
       shows.forEach((p) => io.observe(p));
     }
@@ -182,10 +195,48 @@
     }, 1700);
   }
 
+  /* ---------- project photos: strips with one photo in focus, like the Work showcase ---------- */
+  $$(".strips").forEach((g) => {
+    const all = () => $$(".strip > .fig", g);
+    if (!all().length) return;
+    const foot = document.createElement("div");
+    foot.className = "show__foot strip__foot mono";
+    foot.innerHTML = '<i class="show__bar" aria-hidden="true"></i><span><b></b><span class="t-mouse">Hover to explore</span><span class="t-touch">Touch to explore</span></span><span class="strip__cap"></span>';
+    g.after(foot);
+    const idx = $("b", foot), cap = $(".strip__cap", foot);
+    const focus = (f) => {
+      const figs = all(), i = figs.indexOf(f);
+      $$(".fig", f.parentElement).forEach((q) => q.classList.toggle("active", q === f));
+      foot.style.setProperty("--n", figs.length);
+      foot.style.setProperty("--i", i);
+      idx.textContent = `${pad2(i + 1)} / ${pad2(figs.length)}`;
+      const fc = $("figcaption", f);
+      cap.textContent = fc ? fc.textContent.trim().replace(/\s+/g, " ") : "";
+    };
+    $$(".strip", g).reverse().forEach((row) => { const f = $(".fig", row); if (f) focus(f); });
+    g.addEventListener("mouseover", (e) => {
+      const f = e.target.closest(".strip > .fig");
+      if (f && !touch && !f.classList.contains("active")) focus(f);
+    });
+    // touch on a wide screen: the first tap brings a photo in focus, the next one opens it
+    g.addEventListener("click", (e) => {
+      const f = e.target.closest(".strip > .fig");
+      if (!f || !touch || innerWidth <= 900 || f.classList.contains("active")) return;
+      e.stopPropagation(); focus(f);
+    }, true);
+    // phone: the photo in the middle of the row is the one in focus
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+        if (innerWidth <= 900 && en.intersectionRatio > 0.75) focus(en.target);
+      }), { root: g, threshold: [0, 0.75, 1] });
+      all().forEach((f) => io.observe(f));
+    }
+  });
+
   /* ---------- other work: sunflower-ordered photos in the page, never overlapping ---------- */
   const owF = $("#owField");
   if (owF) {
-    const nodes = $$(".fig", owF);
+    let nodes = $$(".fig", owF);
     const GA = Math.PI * (3 - Math.sqrt(5));
     // golden-angle (sunflower) order; real, measured sizes (photo + caption) are separated so nothing can overlap
     const pack = (items, gap, sx) => {
@@ -215,6 +266,7 @@
     };
     const ratios = () => nodes.map((n) => { const im = $("img", n); return im.naturalWidth && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1.3; });
     const place = () => {
+      nodes = $$(".fig", owF);
       const W = owF.clientWidth;
       if (W < 1000) { owF.classList.add("stack"); owF.style.height = ""; nodes.forEach((n) => { n.style.width = ""; n.style.left = ""; n.style.top = ""; }); return; }
       owF.classList.remove("stack");
@@ -241,6 +293,7 @@
     }))).then(() => { place(); if (document.fonts) document.fonts.ready.then(place); });
     let owT;
     addEventListener("resize", () => { clearTimeout(owT); owT = setTimeout(place, 120); });
+    window.__relayout = place;
   }
 
   /* ---------- pixel sampling ---------- */

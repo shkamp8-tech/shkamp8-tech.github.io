@@ -34,10 +34,10 @@
 <div class="cursor" aria-hidden="true"><span class="cursor__box"></span><span class="cursor__t">X 0000 · Y 00000</span></div>
 
 <header class="bar">
-  <a href="/" class="bar__logo" aria-label="Sarrón Harfsterkamp, home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect class="k" x="34.72" y="28.5" width="7.0" height="7.0" transform="rotate(0.0 38.22 32.0)"/><rect class="k" x="20.27" y="35.5" width="7.57" height="7.57" transform="rotate(137.5 24.05 39.28)"/><rect class="k" x="29.15" y="14.07" width="8.14" height="8.14" transform="rotate(275.0 33.22 18.14)"/><rect class="k" x="37.67" y="40.72" width="8.71" height="8.71" transform="rotate(412.5 42.02 45.07)"/><rect class="k" x="8.97" y="24.11" width="9.29" height="9.29" transform="rotate(550.0 13.62 28.75)"/><rect class="k" x="44.48" y="15.99" width="9.86" height="9.86" transform="rotate(687.5 49.41 20.92)"/><rect class="k" x="20.96" y="48.45" width="10.43" height="10.43" transform="rotate(825.0 26.18 53.67)"/><rect class="a" x="15.39" y="5.11" width="11.0" height="11.0" transform="rotate(962.6 20.89 10.61)"/></svg><span class="mono">Sarrón Harfsterkamp</span></a>
+  <a href="/" class="bar__logo" aria-label="Sarrón Harfsterkamp, home"><span class="mono">Sarrón Harfsterkamp</span></a>
   <nav class="bar__nav mono">
     <a href="/#about">About</a>
-    <a href="/#work">Contents</a>
+    <a href="/#work">Work</a>
     <a href="/interactive-mirror">01</a>
     <a href="/light-block">02</a>
     <a href="/tension" class="is-active">03</a>
@@ -51,17 +51,10 @@
 
 <section class="p-hero" id="top">
   <div>
-    <div class="rule mono"><span>03 Custom lamp</span><span>Tension in material</span><span>Jun 2026</span></div>
-    <header class="p-head g12">
-      <div class="p-num">03</div>
-      <div class="p-title">
-        <h1>Tension</h1>
-        <p class="mono grey">Visible tension, shaped into something elegant</p>
-      </div>
-      <dl class="spec">
-        <div><dt>Type</dt><dd>Pendant lamp</dd></div>
-        <div><dt>Date</dt><dd>Jun 2026</dd></div>
-      </dl>
+    <div class="rule top mono"><span>03 Custom lamp</span><span>Tension in material</span><span>Jun 2026</span></div>
+    <header class="p-head">
+      <h1 class="title t2">Tension.</h1>
+      <span class="p-num" aria-hidden="true">03</span>
     </header>
   </div>
   <figure class="p-hero__img fig" style="--pos:50% 40%">
@@ -71,27 +64,38 @@
 </section>
 
 <main>
-  <div class="p-text g12">
-    <p class="p-lead">A custom lamp that explores <em>tension in material</em>, shaped into something elegant, while light escapes through the openings in the negative space.</p>
-    <div class="p-toggle"><button class="more-btn mono" aria-expanded="false" aria-controls="m-p03"><span class="pm">+</span><span class="lbl" data-less="Close">Specs &amp; notes</span></button></div>
-    <div class="more p-more" id="m-p03"><div><div class="p-more__in">
-      <dl class="spec">
-        <div><dt>Material</dt><dd>Flexible strip material, stitching, linear LED</dd></div>
-        <div><dt>Method</dt><dd>Pretension, sewing, rapid iteration</dd></div>
-        <div><dt>Context</dt><dd>Quick inspiration project</dd></div>
-      </dl>
-      <div class="p-note">
-        <span class="mono">For me</span>
-        <p>An inspiration project: from everyday objects to a spark of ideas. Learning to make something tangible and personal in a quick setting.</p>
+  <section class="band dark" id="concept">
+    <div class="band__in g12">
+      <span class="band__label mono">03 Concept</span>
+      <h2 class="band__say">Visible tension.<br>Shaped into something elegant.</h2>
+      <p class="band__lead">A custom lamp that explores <em>tension in material</em>, shaped into something elegant, while light escapes through the openings in the negative space.</p>
+      <div class="band__side">
+        <dl class="spec">
+          <div><dt>Type</dt><dd>Pendant lamp</dd></div>
+          <div><dt>Material</dt><dd>Flexible strip material, stitching, linear LED</dd></div>
+          <div><dt>Date</dt><dd>Jun 2026</dd></div>
+        </dl>
+        <button class="more-btn mono" aria-expanded="false" aria-controls="m-p03"><span class="pm">+</span><span class="lbl" data-less="Close">Specs &amp; notes</span></button>
       </div>
-      <ul class="pairs mono">
-        <li>Tension <i>↔</i> Release</li>
-        <li>Strip <i>↔</i> Volume</li>
-        <li>Solid <i>↔</i> Void</li>
-        <li>Quick <i>↔</i> Precise</li>
-      </ul>
-    </div></div></div>
-  </div>
+      <div class="more p-more" id="m-p03"><div><div class="p-more__in">
+        <dl class="spec">
+          <div><dt>Method</dt><dd>Pretension, sewing, rapid iteration</dd></div>
+          <div><dt>Context</dt><dd>Quick inspiration project</dd></div>
+        </dl>
+        <div class="p-note">
+          <span class="mono">For me</span>
+          <p>An inspiration project: from everyday objects to a spark of ideas. Learning to make something tangible and personal in a quick setting.</p>
+        </div>
+        <ul class="pairs mono">
+          <li>Tension <i>↔</i> Release</li>
+          <li>Strip <i>↔</i> Volume</li>
+          <li>Solid <i>↔</i> Void</li>
+          <li>Quick <i>↔</i> Precise</li>
+        </ul>
+      </div></div></div>
+    </div>
+    <nav class="band__nav mono" aria-label="Process"><a href="#sequence"><span class="pix">01</span>Sequence</a><a href="#explore"><span class="pix">02</span>Explore</a><a href="#test"><span class="pix">03</span>Test</a></nav>
+  </section>
 
   <div class="plate dark">
     <span class="mono tl">Fig. 03.01<br>Plate, night</span>
@@ -102,46 +106,51 @@
     <span class="plate__word b">—sion</span>
   </div>
 
-  <div class="rule mono" style="margin-top:70px"><span>Sequence</span><span>From everyday object to spark to object</span><span>Drag / scroll →</span></div>
-  <div class="seq">
-    <div class="seq__track">
-      <figure class="fig" data-step="01"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260313-184200.jpg" alt="Tension: Observation, cable on a façade"></div><figcaption><b>03.02</b> Observation, cable on a façade</figcaption></figure>
-      <figure class="fig contain" data-step="02"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/tension-sketch.jpg" alt="Pencil sketches of tension lamp forms"></div><figcaption><b>03.03</b> Sketches, form studies</figcaption></figure>
-      <figure class="fig" data-step="03"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260529-142109.jpg" alt="Tension: Iteration sample"></div><figcaption><b>03.04</b> Iteration sample</figcaption></figure>
-      <figure class="fig" data-step="04"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260608-223948.jpg" alt="Tension: Light test"></div><figcaption><b>03.05</b> Light test</figcaption></figure>
-      <figure class="fig" data-step="05"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260608-234947.jpg" alt="Tension: First prototype, lit"></div><figcaption><b>03.06</b> First prototype, lit</figcaption></figure>
-      <figure class="fig" data-step="06"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260615-012706.jpg" alt="Tension: Stitching the strips"></div><figcaption><b>03.07</b> Stitching the strips</figcaption></figure>
-      <figure class="fig" data-step="07"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260615-012724.jpg" alt="Tension: Strip bundle"></div><figcaption><b>03.08</b> Strip bundle</figcaption></figure>
-      <figure class="fig" data-step="08"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260615-020839.jpg" alt="Tension: Testing look and fit"></div><figcaption><b>03.09</b> Testing look and fit</figcaption></figure>
-      <figure class="fig" data-step="09"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260623-001840.jpg" alt="Tension: Taping measurements"></div><figcaption><b>03.10</b> Taping measurements</figcaption></figure>
-      <figure class="fig" data-step="10"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260623-014842.jpg" alt="Tension: Twist study"></div><figcaption><b>03.11</b> Twist study</figcaption></figure>
-      <figure class="fig" data-step="11"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260623-024753.jpg" alt="Tension: Three variations"></div><figcaption><b>03.12</b> Three variations</figcaption></figure>
-      <figure class="fig" data-step="12"><div class="frame"><img loading="lazy" style="--ar:3/4" src="img/20260623-040051.jpg" alt="Tension: Making process"></div><figcaption><b>03.13</b> Making process</figcaption></figure>
+  <div class="rule mono stage" id="sequence"><span><span class="pix">01</span>Sequence</span><span>From everyday object to spark to object</span><span>Drag / scroll →</span></div>
+  <div class="strips">
+    <div class="strip">
+      <figure class="fig" data-step="01"><div class="frame"><img loading="lazy" src="img/20260313-184200.jpg" alt="Tension: Observation, cable on a façade"></div><figcaption><b>03.02</b> Observation, cable on a façade</figcaption></figure>
+      <figure class="fig contain" data-step="02"><div class="frame"><img loading="lazy" src="img/tension-sketch.jpg" alt="Pencil sketches of tension lamp forms"></div><figcaption><b>03.03</b> Sketches, form studies</figcaption></figure>
+      <figure class="fig" data-step="03"><div class="frame"><img loading="lazy" src="img/20260529-142109.jpg" alt="Tension: Iteration sample"></div><figcaption><b>03.04</b> Iteration sample</figcaption></figure>
+      <figure class="fig" data-step="04"><div class="frame"><img loading="lazy" src="img/20260608-223948.jpg" alt="Tension: Light test"></div><figcaption><b>03.05</b> Light test</figcaption></figure>
+      <figure class="fig" data-step="05"><div class="frame"><img loading="lazy" src="img/20260608-234947.jpg" alt="Tension: First prototype, lit"></div><figcaption><b>03.06</b> First prototype, lit</figcaption></figure>
+      <figure class="fig" data-step="06"><div class="frame"><img loading="lazy" src="img/20260615-012706.jpg" alt="Tension: Stitching the strips"></div><figcaption><b>03.07</b> Stitching the strips</figcaption></figure>
     </div>
-    <div class="seq__hint mono grey"><span>12 steps</span><span>Explore → Discover → Improve</span></div>
+    <div class="strip">
+      <figure class="fig" data-step="07"><div class="frame"><img loading="lazy" src="img/20260615-012724.jpg" alt="Tension: Strip bundle"></div><figcaption><b>03.08</b> Strip bundle</figcaption></figure>
+      <figure class="fig" data-step="08"><div class="frame"><img loading="lazy" src="img/20260615-020839.jpg" alt="Tension: Testing look and fit"></div><figcaption><b>03.09</b> Testing look and fit</figcaption></figure>
+      <figure class="fig" data-step="09"><div class="frame"><img loading="lazy" src="img/20260623-001840.jpg" alt="Tension: Taping measurements"></div><figcaption><b>03.10</b> Taping measurements</figcaption></figure>
+      <figure class="fig" data-step="10"><div class="frame"><img loading="lazy" src="img/20260623-014842.jpg" alt="Tension: Twist study"></div><figcaption><b>03.11</b> Twist study</figcaption></figure>
+      <figure class="fig" data-step="11"><div class="frame"><img loading="lazy" src="img/20260623-024753.jpg" alt="Tension: Three variations"></div><figcaption><b>03.12</b> Three variations</figcaption></figure>
+      <figure class="fig" data-step="12"><div class="frame"><img loading="lazy" src="img/20260623-040051.jpg" alt="Tension: Making process"></div><figcaption><b>03.13</b> Making process</figcaption></figure>
+    </div>
   </div>
 
-  <div class="rule mono stage"><span><span class="pix">A</span>Explore</span><span>Material samples: tension in strap, tube and wire</span><span>03.14 to 03.29</span></div>
-  <div class="g12 samples" style="row-gap:26px;margin-bottom:70px">
-    <figure class="fig" style="--c:1/4;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-123818.jpg" alt="Material sample: Frame test, cable ties"></div><figcaption><b>03.14</b> Frame test, cable ties</figcaption></figure>
-    <figure class="fig" style="--c:4/7;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-123906.jpg" alt="Material sample: Frame test, taped sleeve"></div><figcaption><b>03.15</b> Frame test, taped sleeve</figcaption></figure>
-    <figure class="fig" style="--c:7/10;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-124006.jpg" alt="Material sample: Twisted strap"></div><figcaption><b>03.16</b> Twisted strap</figcaption></figure>
-    <figure class="fig" style="--c:10/13;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-124204.jpg" alt="Material sample: Strap, tangled loops"></div><figcaption><b>03.17</b> Strap, tangled loops</figcaption></figure>
-    <figure class="fig" style="--c:1/4;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-124309.jpg" alt="Material sample: Zip tie, tensioned"></div><figcaption><b>03.18</b> Zip tie, tensioned</figcaption></figure>
-    <figure class="fig" style="--c:4/7;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-124410.jpg" alt="Material sample: Zip tie and rod, vertical"></div><figcaption><b>03.19</b> Zip tie and rod, vertical</figcaption></figure>
-    <figure class="fig" style="--c:7/10;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-135822.jpg" alt="Material sample: Frame test, red wire"></div><figcaption><b>03.20</b> Frame test, red wire</figcaption></figure>
-    <figure class="fig" style="--c:10/13;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-141853.jpg" alt="Material sample: Cable loop, grey"></div><figcaption><b>03.21</b> Cable loop, grey</figcaption></figure>
-    <figure class="fig" style="--c:1/4;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-142042.jpg" alt="Material sample: Strap spiral on a profile"></div><figcaption><b>03.22</b> Strap spiral on a profile</figcaption></figure>
-    <figure class="fig" style="--c:4/7;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-142159-r.jpg" alt="Material sample: Black and white wiring"></div><figcaption><b>03.23</b> Black and white wiring</figcaption></figure>
-    <figure class="fig" style="--c:7/10;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-143500.jpg" alt="Material sample: Velcro loops"></div><figcaption><b>03.24</b> Velcro loops</figcaption></figure>
-    <figure class="fig" style="--c:10/13;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-143525.jpg" alt="Material sample: Cable bundle"></div><figcaption><b>03.25</b> Cable bundle</figcaption></figure>
-    <figure class="fig" style="--c:1/4;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-143616.jpg" alt="Material sample: Tubes in a wooden block, angled"></div><figcaption><b>03.26</b> Tubes in a wooden block, angled</figcaption></figure>
-    <figure class="fig" style="--c:4/7;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-144104.jpg" alt="Material sample: Tubes in a wooden block"></div><figcaption><b>03.27</b> Tubes in a wooden block</figcaption></figure>
-    <figure class="fig" style="--c:7/10;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-144137.jpg" alt="Material sample: Wire form, vertical"></div><figcaption><b>03.28</b> Wire form, vertical</figcaption></figure>
-    <figure class="fig" style="--c:10/13;--ar:4/3"><div class="frame"><img loading="lazy" src="img/20260529-144240.jpg" alt="Material sample: Wire loops, second"></div><figcaption><b>03.29</b> Wire loops, second</figcaption></figure>
+  <div class="rule mono stage" id="explore"><span><span class="pix">02</span>Explore</span><span>Material samples: tension in strap, tube and wire</span><span>03.14 to 03.29</span></div>
+  <div class="strips">
+    <div class="strip">
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-123818.jpg" alt="Material sample: Frame test, cable ties"></div><figcaption><b>03.14</b> Frame test, cable ties</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-123906.jpg" alt="Material sample: Frame test, taped sleeve"></div><figcaption><b>03.15</b> Frame test, taped sleeve</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-124006.jpg" alt="Material sample: Twisted strap"></div><figcaption><b>03.16</b> Twisted strap</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-124204.jpg" alt="Material sample: Strap, tangled loops"></div><figcaption><b>03.17</b> Strap, tangled loops</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-124309.jpg" alt="Material sample: Zip tie, tensioned"></div><figcaption><b>03.18</b> Zip tie, tensioned</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-124410.jpg" alt="Material sample: Zip tie and rod, vertical"></div><figcaption><b>03.19</b> Zip tie and rod, vertical</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-135822.jpg" alt="Material sample: Frame test, red wire"></div><figcaption><b>03.20</b> Frame test, red wire</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-141853.jpg" alt="Material sample: Cable loop, grey"></div><figcaption><b>03.21</b> Cable loop, grey</figcaption></figure>
+    </div>
+    <div class="strip">
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-142042.jpg" alt="Material sample: Strap spiral on a profile"></div><figcaption><b>03.22</b> Strap spiral on a profile</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-142159-r.jpg" alt="Material sample: Black and white wiring"></div><figcaption><b>03.23</b> Black and white wiring</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-143500.jpg" alt="Material sample: Velcro loops"></div><figcaption><b>03.24</b> Velcro loops</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-143525.jpg" alt="Material sample: Cable bundle"></div><figcaption><b>03.25</b> Cable bundle</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-143616.jpg" alt="Material sample: Tubes in a wooden block, angled"></div><figcaption><b>03.26</b> Tubes in a wooden block, angled</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-144104.jpg" alt="Material sample: Tubes in a wooden block"></div><figcaption><b>03.27</b> Tubes in a wooden block</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-144137.jpg" alt="Material sample: Wire form, vertical"></div><figcaption><b>03.28</b> Wire form, vertical</figcaption></figure>
+      <figure class="fig"><div class="frame"><img loading="lazy" src="img/20260529-144240.jpg" alt="Material sample: Wire loops, second"></div><figcaption><b>03.29</b> Wire loops, second</figcaption></figure>
+    </div>
   </div>
 
-  <figure class="bleed fig" style="--pos:50% 50%">
+  <figure class="bleed fig" id="test" style="--pos:50% 50%">
     <div class="frame"><img loading="lazy" src="img/20260608-235521.jpg" alt="Tension: Test"></div>
     <figcaption class="mono">Fig. 03.30 Test</figcaption>
   </figure>
