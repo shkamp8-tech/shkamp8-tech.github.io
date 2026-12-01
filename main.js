@@ -15,6 +15,12 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const touch = !fine && (matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
   if (touch) root.classList.add("touch");
+  // the kind of pointer that was used last (a laptop can have both a mouse and a touch screen)
+  let ptype = "mouse";
+  addEventListener("pointerdown", (e) => {
+    ptype = e.pointerType || "mouse";
+    if (ptype === "touch") root.classList.add("touch");
+  }, true);
   const pad2 = (n) => String(n).padStart(2, "0");
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -104,13 +110,30 @@
   $$(".fig").forEach((f) => (EDIT ? f.classList.add("in") : revObs.observe(f)));
 
   const lb = $("#lb"), lbImg = lb && $("img", lb), lbCap = $("#lbCap");
-  function openLb(img, cap) { lbImg.src = img.currentSrc || img.src; lbCap.textContent = cap || ""; lb.classList.add("on"); }
+  let lbSet = [], lbI = 0;
+  const lbHint = lb && $("p span:last-child", lb);
+  function showLb(i) {
+    lbI = (i + lbSet.length) % lbSet.length;
+    const it = lbSet[lbI];
+    lbImg.src = it.img.currentSrc || it.img.src;
+    lbCap.textContent = it.cap + (lbSet.length > 1 ? `  ·  ${lbI + 1} / ${lbSet.length}` : "");
+  }
   function closeLb() { if (lb) lb.classList.remove("on"); }
   if (lb && !EDIT) {
-    lb.addEventListener("click", closeLb);
+    const txt = (c) => (c ? c.textContent.trim().replace(/\s+/g, " ") : "");
+    lb.addEventListener("click", (e) => { if (e.target === lbImg && lbSet.length > 1) showLb(lbI + 1); else closeLb(); });
+    addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("on") || lbSet.length < 2) return;
+      if (e.key === "ArrowRight") showLb(lbI + 1);
+      if (e.key === "ArrowLeft") showLb(lbI - 1);
+    });
     $$(".fig .frame").forEach((fr) => fr.addEventListener("click", () => {
-      const fc = $("figcaption", fr.closest(".fig"));
-      openLb($("img", fr), fc ? fc.textContent.trim().replace(/\s+/g, " ") : "");
+      const fig = fr.closest(".fig"), imgs = $$("img", fr), caps = $$("figcaption", fig);
+      lbSet = imgs.map((img, j) => ({ img, cap: txt(caps[j] || caps[0]) }));
+      lb.classList.toggle("multi", lbSet.length > 1);
+      lbHint.textContent = lbSet.length > 1 ? "Click photo for next · Esc to close" : "Esc / click to close";
+      showLb(fig._i || 0);
+      lb.classList.add("on");
     }));
   }
 
@@ -160,13 +183,19 @@
     };
     focus(shows.find((p) => p.classList.contains("active")) || shows[0]);
     shows.forEach((p) => {
-      p.addEventListener("mouseenter", () => { if (touch) return; focus(p); p.dataset.hold = "1"; p.classList.add("alt"); });
-      p.addEventListener("mouseleave", () => { delete p.dataset.hold; });
-      p.addEventListener("focus", () => focus(p));
-      // touch on a wide screen: first tap brings the panel in focus, second tap opens the project
+      let was = true;
+      p.addEventListener("pointerdown", () => { was = p.classList.contains("active"); });
+      p.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse" || innerWidth <= 900) return;
+        focus(p); p.dataset.hold = "1"; p.classList.add("alt");
+      });
+      p.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") delete p.dataset.hold; });
+      p.addEventListener("focus", () => { if (p.matches(":focus-visible")) focus(p); });
+      // touch: the first tap brings a panel in focus (makes it large), the next tap opens the project
       p.addEventListener("click", (e) => {
-        if (!touch || innerWidth <= 900 || p.classList.contains("active")) return;
+        if (ptype === "mouse" || was) return;
         e.preventDefault();
+        if (innerWidth <= 900) { p.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); return; }
         shows.forEach((q) => { delete q.dataset.hold; });
         focus(p);
         p.dataset.hold = "1"; p.classList.add("alt");
@@ -195,43 +224,38 @@
     }, 1700);
   }
 
-  /* ---------- project photos: strips with one photo in focus, like the Work showcase ---------- */
-  $$(".strips").forEach((g) => {
-    const all = () => $$(".strip > .fig", g);
-    if (!all().length) return;
-    const foot = document.createElement("div");
-    foot.className = "show__foot strip__foot mono";
-    foot.innerHTML = '<i class="show__bar" aria-hidden="true"></i><span><b></b><span class="t-mouse">Hover to explore</span><span class="t-touch">Touch to explore</span></span><span class="strip__cap"></span>';
-    g.after(foot);
-    const idx = $("b", foot), cap = $(".strip__cap", foot);
-    const focus = (f) => {
-      const figs = all(), i = figs.indexOf(f);
-      $$(".fig", f.parentElement).forEach((q) => q.classList.toggle("active", q === f));
-      foot.style.setProperty("--n", figs.length);
-      foot.style.setProperty("--i", i);
-      idx.textContent = `${pad2(i + 1)} / ${pad2(figs.length)}`;
-      const fc = $("figcaption", f);
-      cap.textContent = fc ? fc.textContent.trim().replace(/\s+/g, " ") : "";
-    };
-    $$(".strip", g).reverse().forEach((row) => { const f = $(".fig", row); if (f) focus(f); });
-    g.addEventListener("mouseover", (e) => {
-      const f = e.target.closest(".strip > .fig");
-      if (f && !touch && !f.classList.contains("active")) focus(f);
+  /* ---------- swap: several photos in one place, slow diffuse change (same technique as the Work showcase) ---------- */
+  const swaps = $$(".fig.swap");
+  if (swaps.length) {
+    const seen = new Set();
+    const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => ents.forEach((en) => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target))), { threshold: 0.35 }) : null;
+    swaps.forEach((f) => {
+      const frame = $(".frame", f), imgs = $$("img", frame), caps = $$("figcaption", f);
+      const dots = document.createElement("span");
+      dots.className = "swap__dots"; dots.innerHTML = imgs.map(() => "<i></i>").join("");
+      frame.appendChild(dots);
+      f._n = imgs.length; f._i = 0;
+      f._show = (k) => {
+        f._i = ((k % imgs.length) + imgs.length) % imgs.length;
+        imgs.forEach((im, j) => im.classList.toggle("on", j === f._i));
+        caps.forEach((c, j) => c.classList.toggle("on", j === f._i));
+        [...dots.children].forEach((d, j) => d.classList.toggle("on", j === f._i));
+        if (imgs[f._i].dataset.step) f.dataset.step = imgs[f._i].dataset.step;
+      };
+      f._show(0);
+      // mouse: pointing at a photo shows the next one and holds it
+      f.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse" || EDIT) return; f._hold = true; f._show(f._i + 1); });
+      f.addEventListener("pointerleave", () => { f._hold = false; });
+      if (io) io.observe(f); else seen.add(f);
     });
-    // touch on a wide screen: the first tap brings a photo in focus, the next one opens it
-    g.addEventListener("click", (e) => {
-      const f = e.target.closest(".strip > .fig");
-      if (!f || !touch || innerWidth <= 900 || f.classList.contains("active")) return;
-      e.stopPropagation(); focus(f);
-    }, true);
-    // phone: the photo in the middle of the row is the one in focus
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((ents) => ents.forEach((en) => {
-        if (innerWidth <= 900 && en.intersectionRatio > 0.75) focus(en.target);
-      }), { root: g, threshold: [0, 0.75, 1] });
-      all().forEach((f) => io.observe(f));
-    }
-  });
+    let k = 0;
+    if (!EDIT && !reduced) setInterval(() => {
+      const live = swaps.filter((f) => seen.has(f) && !f._hold);
+      if (!live.length || (lb && lb.classList.contains("on"))) return;
+      const f = live[k++ % live.length];
+      f._show(f._i + 1);
+    }, 1700);
+  }
 
   /* ---------- other work: sunflower-ordered photos in the page, never overlapping ---------- */
   const owF = $("#owField");
