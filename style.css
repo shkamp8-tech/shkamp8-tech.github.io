@@ -165,17 +165,9 @@ html.home { scroll-padding-top: 0; }
 .bar__logo { grid-column: 1 / 4; display: flex; align-items: center; width: fit-content; transition: color .25s; }
 .bar__logo:hover { color: var(--signal); }
 .bar__logo .mono { white-space: nowrap; }
-.bar__logo.back { gap: 12px; }
-.backbox {
-  display: inline-grid; place-items: center; width: 30px; height: 30px; flex: none;
-  border: 1px solid var(--ink); transition: background .3s, color .3s;
-}
-.back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: square; stroke-linejoin: miter; overflow: visible; }
-.backbox svg { transition: transform .45s cubic-bezier(.2, .7, 0, 1); }
-.back .homeico { width: 18px; height: 18px; margin-right: -2px; }
-.back .homeico .door { stroke: var(--signal); }
-.bar__logo.back:hover .backbox { background: var(--ink); color: var(--paper); }
-.bar__logo.back:hover .backbox svg { transform: translateX(-2px); }
+.bar__logo.back { gap: 10px; }
+.pixback { width: 27.5px; height: 17.5px; flex: none; fill: var(--signal); transition: transform .45s cubic-bezier(.2, .7, 0, 1); }
+.bar__logo.back:hover .pixback { transform: translateX(-4px); }
 .logo .k { fill: var(--ink); } .logo .a { fill: var(--signal); }
 .dark .logo .k { fill: var(--paper); }
 .bar__nav { grid-column: 4 / 11; display: flex; gap: clamp(10px, 1.2vw, 20px); justify-content: center; }
