@@ -221,7 +221,7 @@
       const p = shows[k % shows.length];
       if (!p.dataset.hold) p.classList.toggle("alt");
       k++;
-    }, 1700);
+    }, 4200);
   }
 
   /* ---------- swap: several photos in one place, slow diffuse change (same technique as the Work showcase) ---------- */
@@ -254,7 +254,7 @@
       if (!live.length || (lb && lb.classList.contains("on"))) return;
       const f = live[k++ % live.length];
       f._show(f._i + 1);
-    }, 1700);
+    }, 4600);
   }
 
   /* ---------- other work: sunflower-ordered photos in the page, never overlapping ---------- */
