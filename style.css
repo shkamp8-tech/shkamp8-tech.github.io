@@ -286,7 +286,7 @@ html.home { scroll-padding-top: 0; }
 .band__side .more-btn { width: 100%; padding-block: 9px; border-block: 1px solid var(--line-d2); }
 .band__side .spec:last-child div:last-child { border-bottom: 1px solid var(--line-d2); }
 .band__nav {
-  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut);
+  position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: var(--gut);
   margin-inline: var(--pad); padding-block: 12px 16px; border-top: 1px solid var(--line-d2);
 }
 .band + .g12, .band + .rule { margin-top: clamp(30px, 4vw, 56px); }
@@ -534,10 +534,27 @@ html.home { scroll-padding-top: 0; }
 .annot.l span::before { right: auto; left: 100%; }
 
 /* ---------- swap: several photos share one place and change with a slow diffuse fade ---------- */
-.swaps { row-gap: 34px; margin-top: 22px; margin-bottom: 70px; align-items: start; }
-.swap .frame { aspect-ratio: var(--ar); }
+/* every row has one fixed height and fills all 12 columns: --rk is the width of a reference tile in columns, --ra its ratio */
+.swaps.g12 {
+  --u: calc((100vw - 2 * var(--pad) - 11 * var(--gut)) / 12);
+  --rk: 4; --ra: 1.3333;
+  --rh: calc((var(--u) * var(--rk) + var(--gut) * (var(--rk) - 1)) / var(--ra));
+  grid-auto-rows: min(var(--rh), 96svh);
+  align-items: stretch; row-gap: 16px; margin-top: var(--gut); margin-bottom: 18px;
+}
+.band + .swaps.g12, .stage + .swaps.g12 { margin-top: clamp(22px, 3vw, 44px); }
+.swaps > .fig { display: flex; flex-direction: column; min-height: 0; }
+.swaps > .fig > .frame { flex: 1; min-height: 0; aspect-ratio: auto; }
+.swaps .frame img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.swaps .fig.contain .frame img { object-fit: contain; }
+.swaps .fig.ink .frame { background: var(--ink); }
+.swaps .fig figcaption { flex: none; }
+.evoc { margin-top: clamp(22px, 3vw, 44px); margin-bottom: 0; }
+.stage + .g12.evoc { margin-bottom: 0; }
+.evoc + .swaps.g12 { margin-top: 30px; }
+.swaps + .bleed { margin-top: clamp(40px, 5vw, 70px); }
+.rule.sub { margin-top: clamp(34px, 4vw, 56px); }
 .swap .frame img {
-  position: absolute; inset: 0; aspect-ratio: auto;
   transition: opacity 3s ease, filter 3s ease, transform 4s cubic-bezier(.2, .7, 0, 1);
 }
 .fig.swap.in .frame img:not(.on) { opacity: 0; filter: blur(14px); transform: scale(1.06); }
@@ -547,8 +564,6 @@ html.home { scroll-padding-top: 0; }
 .swap__dots { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 4px; mix-blend-mode: difference; pointer-events: none; }
 .swap__dots i { width: 6px; height: 6px; border: 1px solid #fff; }
 .swap__dots i.on { background: #fff; }
-.swap[data-step]::before { content: attr(data-step); position: absolute; top: -20px; left: 0; font-family: var(--f-pix); font-size: 12px; color: var(--signal); }
-.swaps.seq { row-gap: 40px; padding-top: 22px; }
 .lb.multi.on img { cursor: e-resize; }
 
 /* ---------- dark bands ---------- */
@@ -742,7 +757,12 @@ html.home { scroll-padding-top: 0; }
   .p-more__in { grid-template-columns: 1fr; }
   .p-more__in > * { grid-column: 1 / -1 !important; }
   .g12 > .fig { grid-column: 1 / -1 !important; grid-row: auto !important; }
-  .samples > .fig { grid-column: span 6 !important; }
+  .samples > .fig, .swaps.dense > .fig { grid-column: span 6 !important; }
+  .swaps.dense > .fig.fill { grid-column: 1 / -1 !important; }
+  .swaps.g12 { grid-auto-rows: auto; }
+  .swaps > .fig > .frame { flex: none; aspect-ratio: var(--ar, 4 / 3); }
+  .fig.fill > .frame { aspect-ratio: 4 / 3; min-height: 0; }
+  .band + .swaps.g12, .stage + .swaps.g12 { margin-top: 18px; }
   .console__intro, .vor--ctrl, .vor--out { --c: 1 / -1; }
   .scale__tabs, .scale__view { --c: 1 / -1; }
   .evo { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
@@ -763,6 +783,7 @@ html.home { scroll-padding-top: 0; }
   .method .pix { grid-column: 1; margin: 0; }
   .method p { grid-column: 2 / -1; max-width: none; margin-top: 4px; }
   .band__nav { grid-template-columns: 1fr; gap: 8px; }
+  .swaps.dense > .fig .frame { aspect-ratio: 1 / 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
